@@ -1,0 +1,32 @@
+name: Run System Monitor
+
+# when does this run?
+on:
+  push:                    # every time you push code
+    branches: ["*"]        # on any branch
+  workflow_dispatch:       # also lets you run it manually from GitHub UI
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest   # GitHub gives you a free Ubuntu VM
+
+    steps:
+      # Step 1: download your code onto the VM
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Step 3: install your dependencies
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Step 4: run your monitor script
+      - name: Run monitor
+        run: python monitor.py
+        env:
+          ALERT_THRESHOLD: 90    # set the threshold as an env variable
